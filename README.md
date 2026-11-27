@@ -36,7 +36,7 @@ dotnet run --project src/SpeechApp/SpeechApp.csproj
 2. Sağda Türkçe veya English seç ve ilk kullanımda Model İndir. Yaklaşık 35–40 MB indirme için internet gerekir.
 3. Mikrofonu seçip Dinlemeyi Başlat. Konuş; kısa bir susmadan sonra tamamlanan metin görünür.
 4. Durdur ile mikrofonu bırak.
-5. Önceden indirilmiş model varsa Model Seç ile içinde am, conf ve graph bulunan klasörü seç.
+5. Önceden indirilmiş model varsa Model Seç ile içinde final.mdl dosyası veya am/final.mdl yolu bulunan model klasörünü seç. Türkçe 0.3 modeli düz klasör düzeni kullanır.
 6. TTS sesi İngilizce ise İngilizce metinle dene; Türkçe seslendirme için Windows içinde uygun Türkçe SAPI sesi gerekir.
 
 ## Sınıf düzeni
@@ -60,7 +60,7 @@ Aşağıdaki görüntüler çalışan WinForms arayüzünden alınmıştır. Tes
 
 ## Bilinen sınırlamalar ve geliştirme notları
 
-TTS dilleri bilgisayarda kurulu Windows seslerine bağlıdır. Türkçe STT ayrı Vosk modelidir; TTS sesinden bağımsızdır. Model indirdikten sonra STT çevrimdışı çalışır. Mikrofon veya ses sürücüsü erişimi ve gerçek konuşma doğruluğu kullanıcı cihazında denenmelidir. Kayıt otomatik başlamaz; ses buluta gönderilmez.
+TTS dilleri bilgisayarda kurulu Windows seslerine bağlıdır. Türkçe STT ayrı Vosk modelidir; TTS sesinden bağımsızdır. Model indirdikten sonra STT çevrimdışı çalışır. 27 Kasım 2026 tarihinde Türkçe model indirildi ve gerçek mikrofonla söylenen “bugün hava güzel” cümlesinin metne dönüştüğü doğrulandı. Farklı cihaz ve ortamların doğruluğu ayrıca denenmelidir. Kayıt otomatik başlamaz; ses buluta gönderilmez.
 
 ## Kontrol
 
