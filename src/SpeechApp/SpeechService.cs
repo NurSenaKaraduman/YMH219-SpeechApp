@@ -57,7 +57,7 @@ public sealed class SpeechService : IDisposable
         {
             if (Listening) return;
             if (model == null) throw new InvalidOperationException("Önce bir konuşma modeli yükle.");
-            if (WaveIn.DeviceCount == 0) throw new InvalidOperationException("Mikrofon bulunamadı. Cihaz bağlantısını ve Windows mikrofon iznini kontrol et.");
+            if (WaveInEvent.DeviceCount == 0) throw new InvalidOperationException("Mikrofon bulunamadı. Cihaz bağlantısını ve Windows mikrofon iznini kontrol et.");
             recognizer = new VoskRecognizer(model, 16000);
             microphone = new WaveInEvent { DeviceNumber = deviceNumber, WaveFormat = new WaveFormat(16000, 16, 1), BufferMilliseconds = 100 };
             microphone.DataAvailable += OnAudio;

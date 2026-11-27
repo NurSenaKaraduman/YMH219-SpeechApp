@@ -25,7 +25,9 @@ public class AppForm : Form
     protected Button ButtonAt(string text, int x, int y, int width, Action action)
     {
         var button = new Button { Text = text, Bounds = new Rectangle(x, y, width, 38), BackColor = Navy, ForeColor = Color.White, FlatStyle = FlatStyle.Flat };
-        button.FlatAppearance.BorderSize = 0; button.Click += (_, _) => action(); Controls.Add(button); return button;
+        button.FlatAppearance.BorderSize = 0;
+        button.EnabledChanged += (_, _) => button.BackColor = button.Enabled ? Navy : Color.FromArgb(218, 224, 235);
+        button.Click += (_, _) => action(); Controls.Add(button); return button;
     }
     protected TextBox TextAt(int x, int y, int width, string text = "")
     {

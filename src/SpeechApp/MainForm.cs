@@ -8,7 +8,7 @@ public sealed class MainForm : AppForm
     private readonly ComboBox voices = new() { DropDownStyle = ComboBoxStyle.DropDownList }, languages = new() { DropDownStyle = ComboBoxStyle.DropDownList }, microphones = new() { DropDownStyle = ComboBoxStyle.DropDownList };
     private readonly NumericUpDown speed = new() { Minimum = -5, Maximum = 5 };
     private readonly Label partial;
-    private readonly Button listen, stop, download, choose;
+    private readonly Button listen, stop, download, choose, pause;
     private readonly CancellationTokenSource closing = new();
     private string? selectedModel;
     private bool loading;
@@ -20,7 +20,7 @@ public sealed class MainForm : AppForm
         voices.SetBounds(25, 435, 340, 30); Controls.Add(voices);
         speed.SetBounds(395, 435, 85, 30); Controls.Add(speed); LabelAt("Hız", 395, 469, 80);
         ButtonAt("Başlat", 25, 508, 140, () => Try(() => { service.StopListening(); service.Speak(tts.Text, voices.SelectedItem as string, (int)speed.Value); }));
-        ButtonAt("Duraklat / Devam", 175, 508, 160, () => Try(service.PauseOrResume));
+        pause = ButtonAt("Duraklat", 175, 508, 160, () => Try(service.PauseOrResume));
         ButtonAt("Durdur", 345, 508, 135, () => Try(service.StopSpeaking));
         ButtonAt("Metni Temizle", 25, 560, 200, () => { service.StopSpeaking(); tts.Clear(); });
         languages.Items.AddRange(["Türkçe (TR)", "English (US)"]); languages.SelectedIndex = 0;
@@ -40,7 +40,7 @@ public sealed class MainForm : AppForm
         Shown += (_, _) =>
         {
             Try(() => { voices.Items.AddRange(service.LoadVoices()); if (voices.Items.Count > 0) voices.SelectedIndex = 0; else Report("Windows seslendirme sesi bulunamadı.", true); });
-            Try(() => { for (int i = 0; i < WaveIn.DeviceCount; i++) microphones.Items.Add(WaveIn.GetCapabilities(i).ProductName); if (microphones.Items.Count > 0) microphones.SelectedIndex = 0; });
+            Try(() => { for (int i = 0; i < WaveInEvent.DeviceCount; i++) microphones.Items.Add(WaveInEvent.GetCapabilities(i).ProductName); if (microphones.Items.Count > 0) microphones.SelectedIndex = 0; });
         };
         languages.SelectedIndexChanged += (_, _) => selectedModel = null;
         FormClosed += (_, _) => { closing.Cancel(); if (!loading) service.Dispose(); };
@@ -50,6 +50,7 @@ public sealed class MainForm : AppForm
     private void UpdateButtons()
     {
         listen.Enabled = !loading && !service.Listening; stop.Enabled = service.Listening;
+        pause.Text = service.Paused ? "Devam" : "Duraklat";
         download.Enabled = choose.Enabled = languages.Enabled = !loading && !service.Listening;
     }
     private async Task DownloadModel()
