@@ -14,7 +14,7 @@ public class AppForm : Form
         BackColor = Color.FromArgb(246, 247, 251); ForeColor = Navy;
         AutoScaleMode = AutoScaleMode.Dpi; KeyPreview = true;
         var header = new Panel { Bounds = new Rectangle(0, 0, 1000, 102), BackColor = Navy };
-        header.Controls.Add(new Label { Text = title, Bounds = new Rectangle(25, 16, 940, 36), ForeColor = Color.White, Font = new Font(Font.FontFamily, 20, FontStyle.Bold) });
+        header.Controls.Add(new Label { Text = title, Bounds = new Rectangle(25, 8, 940, 50), ForeColor = Color.White, Font = new Font(Font.FontFamily, 20, FontStyle.Bold) });
         header.Controls.Add(new Label { Text = subtitle, Bounds = new Rectangle(27, 61, 940, 30), ForeColor = Color.FromArgb(212, 222, 242) });
         Controls.Add(header); Status.SetBounds(24, 641, 950, 40); Status.Text = "Hazır"; Controls.Add(Status);
     }
