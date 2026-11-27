@@ -46,7 +46,7 @@ public sealed class SpeechService : IDisposable
     }
     public Task LoadModelAsync(string path) => Task.Run(() =>
     {
-        if (!Directory.Exists(Path.Combine(path, "am"))) throw new DirectoryNotFoundException("Konuşma modeli bulunamadı. Önce Model İndir'e bas veya model klasörünü seç.");
+        if (!ModelInstaller.IsModelDirectory(path)) throw new DirectoryNotFoundException("Konuşma modeli bulunamadı. Önce Model İndir'e bas veya model klasörünü seç.");
         Vosk.Vosk.SetLogLevel(-1);
         var loaded = new Model(path);
         lock (audioLock) { model?.Dispose(); model = loaded; }

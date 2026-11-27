@@ -13,4 +13,5 @@ try
 finally { File.Delete(wave); }
 try { await service.LoadModelAsync(Path.Combine(Path.GetTempPath(),Guid.NewGuid().ToString())); throw new Exception("Eksik model kabul edildi"); }
 catch(DirectoryNotFoundException) { Console.WriteLine("PASS Eksik STT modeli bildirimi"); }
+if (args.Length > 0) { await service.LoadModelAsync(args[0]); Console.WriteLine("PASS Yerel gercek Vosk modeli yukleniyor"); }
 Console.WriteLine("NOT: Mikrofon acilmadi. Gercek konusma tanima testi ayri yapilmali.");

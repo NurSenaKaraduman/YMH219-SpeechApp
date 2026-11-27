@@ -62,7 +62,7 @@ public sealed class MainForm : AppForm
     }
     private void SelectModel()
     {
-        using var dialog = new FolderBrowserDialog { Description = "İçinde am, conf ve graph klasörleri olan Vosk model klasörünü seç." };
+        using var dialog = new FolderBrowserDialog { Description = "Vosk model klasörünü seç (final.mdl burada veya am klasöründe olmalı)." };
         if (dialog.ShowDialog(this) == DialogResult.OK) { selectedModel = dialog.SelectedPath; Report("Model klasörü seçildi."); }
     }
     private async Task Listen()
