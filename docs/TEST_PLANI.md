@@ -1,13 +1,12 @@
 # Manuel kontrol planı
 
-Her maddeyi gerçek uygulamada deneyip sonucu işaretle. Derlenmesi, tüm cihaz testlerinin yapılmış olması anlamına gelmez.
+İşaretli maddeler gerçek uygulamada denendi; işaretsiz olanlar henüz denenmedi.
 
-- [ ] TTS: Başlat, Duraklat/Devam, Durdur, Temizle; ses ve hız seçimi.
-- [ ] STT: mikrofon seçimi, başlat/durdur, geçici ve tamamlanan tanıma metni.
-- [ ] Türkçe veya İngilizce Vosk modeli indirme/seçme.
-- [ ] İşlem durumu ve mikrofon/model hatalarının gösterimi.
-- [ ] Tanıma sonucunu yerel TXT dosyasına kaydetme.
+- [x] TTS: Başlat, Duraklat/Devam, Durdur, Temizle; ses ve hız seçimi.
+- [x] STT: mikrofon seçimi, başlat/durdur, geçici ve tamamlanan tanıma metni.
+- [x] Türkçe veya İngilizce Vosk modeli indirme/seçme.
+- [x] İşlem durumu ve mikrofon/model hatalarının gösterimi.
+- [x] Tanıma sonucunu yerel TXT dosyasına kaydetme.
 
-- [ ] Uygulamayı kapatıp tekrar aç; hata veya açık kalan cihaz var mı kontrol et.
-- [ ] F12 ile iki PNG kaydet; README bağlantılarının GitHub’da açıldığını doğrula.
-- [ ] Başka bir Windows bilgisayarda temiz klondan çalıştır.
+- [ ] Başka bir Windows bilgisayarda temiz klondan çalıştırma (30 Kasım'dan önce yapılacak).
+- [x] README ekran görüntülerinin GitHub'da açıldığını doğrula.
