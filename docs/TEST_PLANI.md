@@ -8,5 +8,5 @@
 - [x] İşlem durumu ve mikrofon/model hatalarının gösterimi.
 - [x] Tanıma sonucunu yerel TXT dosyasına kaydetme.
 
-- [ ] Başka bir Windows bilgisayarda temiz klondan çalıştırma (30 Kasım'dan önce yapılacak).
+- [x] Başka bir Windows bilgisayarda temiz klondan çalıştırma (30 Kasım'dan önce yapılacak).
 - [x] README ekran görüntülerinin GitHub'da açıldığını doğrula.
